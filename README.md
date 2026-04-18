@@ -18,6 +18,9 @@
 
 Tugas ini berfokus pada perancangan fitur **local notification** di dalam ekosistem Flutter dengan memanfaatkan *package* `flutter_local_notifications`. Program ini menampilkan sebuah tombol melayang (`FloatingActionButton`). Ketika tombol tersebut ditekan, sistem secara otomatis akan mendorong sebuah notifikasi perangkat (status bar) yang menginformasikan waktu spesifik penekanan tombol dengan format jam, menit, dan detik (**HH:MM:SS**). Selain notifikasi bawaan sistem OS, implementasi tugas ini juga divisualisasikan secara langsung di dalam layar utama melalui spanduk notifikasi sementara (In-App Banner) serta daftar rekam jejak (riwayat) seluruh notifikasi yang berhasil dikirim.
 
+**Hasil Tampilan**
+<img width="421" height="816" alt="Screenshot 2026-04-18 151104" src="https://github.com/user-attachments/assets/1ff98220-c8a5-46cc-8f38-900bdf52e596" />
+
 ---
 
 ## Konsep Dasar yang Dipelajari
