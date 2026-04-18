@@ -53,6 +53,3 @@ flowchart TD
     style SistemOS fill:#1E88E5,color:#fff,stroke:#1565C0
     style PopUpBanner fill:#00ACC1,color:#fff,stroke:#00838F
 
-## 🔄 Tampilan
-<img width="421" height="816" alt="Screenshot 2026-04-18 151104" src="https://github.com/user-attachments/assets/4cf028e8-a30e-42d9-8c10-0051ea7c64d4" />
-
