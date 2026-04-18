@@ -4,7 +4,7 @@
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 
-## 👤 Identitas Mahasiswa
+## Identitas Mahasiswa
 
 | Informasi | Keterangan |
 |---|---|
@@ -14,13 +14,13 @@
 
 ---
 
-## 📙 Deskripsi Tugas
+## Deskripsi Tugas
 
 Tugas ini berfokus pada perancangan fitur **local notification** di dalam ekosistem Flutter dengan memanfaatkan *package* `flutter_local_notifications`. Program ini menampilkan sebuah tombol melayang (`FloatingActionButton`). Ketika tombol tersebut ditekan, sistem secara otomatis akan mendorong sebuah notifikasi perangkat (status bar) yang menginformasikan waktu spesifik penekanan tombol dengan format jam, menit, dan detik (**HH:MM:SS**). Selain notifikasi bawaan sistem OS, implementasi tugas ini juga divisualisasikan secara langsung di dalam layar utama melalui spanduk notifikasi sementara (In-App Banner) serta daftar rekam jejak (riwayat) seluruh notifikasi yang berhasil dikirim.
 
 ---
 
-## 🧠 Konsep Dasar yang Dipelajari
+## Konsep Dasar yang Dipelajari
 
 **Implementasi flutter_local_notifications**
 Berfungsi sebagai jembatan utama untuk men-trigger notifikasi native di iOS dan Android secara lokal tanpa campur tangan *backend* atau koneksi internet. Alur dasar pemakaiannya meliputi tahap inisialisasi awal melalui fungsi `initialize()`, pengaturan izin (permission) serta ikon, hingga eksekusi pemunculan pesan melalui metode `show()`.
@@ -36,7 +36,7 @@ Berbeda dari sekadar mengganti nilai True/False, widget `AnimatedCrossFade` mena
 
 ---
 
-## 🔄 Alur Kerja Notifikasi
+## Alur Kerja Notifikasi
 
 ```mermaid
 flowchart TD
