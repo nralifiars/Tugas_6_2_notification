@@ -4,41 +4,55 @@
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 
-## 👤 Informasi Mahasiswa
-| Identitas | Keterangan |
+## 👤 Identitas Mahasiswa
+
+| Informasi | Keterangan |
 |---|---|
-| **Nama** | Nur Alifia Rustan |
+| **Nama Lengkap** | Nur Alifia Rustan |
 | **NIM** | 1202230008 |
 | **Mata Kuliah** | Aplikasi Perangkat Bergerak (APB) |
 
-## 📙 Gambaran Tugas
-Pada tugas ini, sebuah integrasi **local notification** dibangun di dalam kerangka aplikasi Flutter dengan memanfaatkan direktori package `flutter_local_notifications`. Aplikasi ini menyediakan `FloatingActionButton` (+) yang, saat diklik, akan memicu kemunculan push notification pada layar perangkat. Notifikasi ini dirancang secara dinamis untuk menampilkan jam, menit, dan detik yang tepat (dalam format **HH:MM:SS**) sesuai waktu penekanan tombol. Sebagai tambahan fitur visual, aplikasi ini juga menampilkan sebuah banner notifikasi sementara (*in-app*) beserta daftar riwayat seluruh notifikasi yang berhasil dipanggil di layar utama.
+---
 
-## 🛠️ Konsep Implementasi Utama
-**Package `flutter_local_notifications`**
-Perangkat lunak ini mengintegrasikan notifikasi lokal yang bekerja secara mandiri tanpa membutuhkan server eksternal. Tahapan dasarnya meliputi persiapan awal `FlutterLocalNotificationsPlugin` di metode `main()`. Setelah icon untuk Android diset via `AndroidInitializationSettings`, aplikasi dapat mengeksekusi metode `show()` kapan saja untuk meneruskan notifikasi secara global ke antarmuka sistem operasi mobile (status bar).
+## 📙 Deskripsi Tugas
 
-**Pengaturan Channel ID (Android)**
-Pada versi Android 8.0 ke atas, sistem OS mewajibkan setiap bentuk notifikasi terhubung dengan apa yang disebut sebagai *channel*. Menggunakan objek `AndroidNotificationDetails`, parameter penting seperti nama channel, prioritas (`Priority.high`), dan signifikansi (`Importance.max`) dikonfigurasi. Kombinasi maksimal ini menjamin notifikasi selalu muncul pop-up secara instan (Heads-up).
+Tugas ini berfokus pada perancangan fitur **local notification** di dalam ekosistem Flutter dengan memanfaatkan *package* `flutter_local_notifications`. Program ini menampilkan sebuah tombol melayang (`FloatingActionButton`). Ketika tombol tersebut ditekan, sistem secara otomatis akan mendorong sebuah notifikasi perangkat (status bar) yang menginformasikan waktu spesifik penekanan tombol dengan format jam, menit, dan detik (**HH:MM:SS**). Selain notifikasi bawaan sistem OS, implementasi tugas ini juga divisualisasikan secara langsung di dalam layar utama melalui spanduk notifikasi sementara (In-App Banner) serta daftar rekam jejak (riwayat) seluruh notifikasi yang berhasil dikirim.
 
-**Manipulasi Waktu & String**
-Nilai waktu absolut ditarik menggunakan kelas `DateTime.now()`. Agar tampilan waktu tetap standar dan rapi di semua situasi, metode `padLeft(2, '0')` diinjeksikan dalam format waktu, memastikan setiap digit angka di bawah 10 akan otomatis ditambahkan nol di depannya (contoh: 1 menjadi 01), sehingga struktur finalnya mutlak `HH:MM:SS`.
+---
 
-**Banner In-App (AnimatedCrossFade)**
-Transisi kemunculan notifikasi pop-up di dalam aplikasi *(in-app banner)* dihidupkan melalui widget `AnimatedCrossFade`. Komponen interaktif ini memudahkan proses transisi yang mulus antara elemen kosong kosong dan kontainer banner. Widget bereaksi spontan terhadap state aplikasi, dan ditarik kembali *(hide)* secara otomatis dengan fungsi bawaan `Future.delayed` setelah durasi 4 detik.
+## 🧠 Konsep Dasar yang Dipelajari
 
-## 🔄 Pemetaan Alur Notifikasi
+**Implementasi flutter_local_notifications**
+Berfungsi sebagai jembatan utama untuk men-trigger notifikasi native di iOS dan Android secara lokal tanpa campur tangan *backend* atau koneksi internet. Alur dasar pemakaiannya meliputi tahap inisialisasi awal melalui fungsi `initialize()`, pengaturan izin (permission) serta ikon, hingga eksekusi pemunculan pesan melalui metode `show()`.
+
+**Channel ID dan AndroidNotificationDetails**
+Untuk sistem operasi Android terbaru, OS memerlukan identitas jalur (channel) khusus bagi setiap kategori notifikasi. Melalui class `AndroidNotificationDetails`, kita mendaftarkan Channel ID unik beserta bobot prioritasnya (`Priority.high` dan `Importance.max`). Setelan bobot maksimum memungkinkan notifikasi segera muncul dari atas layar (Heads-up pop-up) dan bukan hanya sembunyi di laci notifikasi.
+
+**Perekaman dan Manipulasi Waktu**
+Pengambilan data waktu saat tombol ditekan dikelola menggunakan perintah `DateTime.now()`. Agar format waktunya presisi, rapi, dan konsisten menjadi dua digit (seperti `09:05:01` bukan `9:5:1`), logika `padLeft(2, '0')` diterapkan secara terstruktur untuk menambal angka nol di depan nominal angka satuan.
+
+**Animasi Banner dengan AnimatedCrossFade**
+Berbeda dari sekadar mengganti nilai True/False, widget `AnimatedCrossFade` menawarkan ilusi kemunculan yang cantik pada saat transisi kemunculan *banner*. Komponen ini menyesuaikan kondisi yang aktif (apakah banner harus sembunyi atau muncul). Widget ini juga ditopang oleh `Future.delayed` yang bertindak sebagai pewaktu mundur *(timer)* agar banner tersebut lipat/hilang secara sendirinya usai 4 detik tanpa perlu di-klik pengguna.
+
+---
+
+## 🔄 Alur Kerja Notifikasi
+
 ```mermaid
 flowchart TD
-    Start([🟢 Klik Tombol FAB]) --> GetTime[ Tentukan waktu instan dengan DateTime.now]
-    GetTime --> Formatting[ Lakukan format string ke model HH:MM:SS]
-    Formatting --> Config[ Persiapkan detail prioritas via AndroidNotificationDetails]
-    Config --> PushAction[ Trigger `pluginNotifikasi.show()` pada plugin UI]
-    PushAction --> SystemTray[ Notifikasi muncul berdering di Status Bar OS]
-    PushAction --> UpdateUI[ SetState menyimpan data & menyalakan In-App Banner]
-    UpdateUI --> FadeUI[ Banner notifikasi di-render oleh AnimatedCrossFade]
-    FadeUI --> TimerOff[ Fitur Future.delayed memudarkan banner 4 detik kedepan]
+    Mulai([🟢 Tombol FAB Ditekan]) --> AmbilWaktu[ Sistem Merekam DateTime.now]
+    AmbilWaktu --> StylingWaktu[ Konversi String ke Format HH:MM:SS]
+    StylingWaktu --> Spesifikasi[ Definisi Channel dan Bobot Prioritas OS]
+    Spesifikasi --> TembakNotif[ Menjalankan fungsi plugin show]
+    TembakNotif --> SistemOS[ Notifikasi OS Bunyi di Status Bar]
+    TembakNotif --> RenderUI[ SetState Memperbarui List Riwayat]
+    RenderUI --> PopUpBanner[ Banner In-App Muncul via CrossFade]
+    PopUpBanner --> Selesai[ Future.delayed Menyembunyikan Banner]
 
-    style Start fill:#4839EB,color:#fff,stroke:#3b2fc4
-    style SystemTray fill:#1E88E5,color:#fff,stroke:#1565C0
-    style FadeUI fill:#00ACC1,color:#fff,stroke:#00838F
+    style Mulai fill:#4839EB,color:#fff,stroke:#3b2fc4
+    style SistemOS fill:#1E88E5,color:#fff,stroke:#1565C0
+    style PopUpBanner fill:#00ACC1,color:#fff,stroke:#00838F
+
+## 🔄 Tampilan
+<img width="421" height="816" alt="Screenshot 2026-04-18 151104" src="https://github.com/user-attachments/assets/4cf028e8-a30e-42d9-8c10-0051ea7c64d4" />
+
